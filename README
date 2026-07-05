@@ -1,0 +1,32 @@
+Déploiement — Outil ES-HAU (ADP 2026)
+1. Où placer le fichier
+Le fichier livré s'appelle `index.html`. Place-le à la racine du dépôt GitHub (pas dans un sous-dossier). C'est l'option la plus simple : GitHub Pages le sert directement à `https://<ton-compte>.github.io/<nom-du-depot>/`.
+Structure du dépôt :
+```
+mon-depot/
+└── index.html   ← ce fichier
+```
+(Si tu préfères garder le fichier dans un dossier `outil/`, il faut alors ajouter un `index.html` de redirection à la racine — voir le prompt original. Mais avec un seul fichier autonome comme celui-ci, la racine est plus simple et suffit.)
+2. Activer GitHub Pages
+Dépose `index.html` sur la branche `main`.
+Dans le dépôt GitHub : Settings → Pages.
+Source : Deploy from a branch.
+Branche : `main`, dossier : `/ (root)`.
+Enregistre. L'URL de ton site apparaît après quelques minutes.
+3. Fonctionnement hors connexion
+Une fois la page chargée une première fois, l'essentiel de l'outil fonctionne sans internet : saisie manuelle, import CSV, calculs, sauvegarde locale, export CSV/JSON, impression.
+Quatre fonctionnalités optionnelles nécessitent une connexion (elles téléchargent une librairie externe au moment où on les utilise) :
+Import Excel (.xlsx)
+Scanner photo (OCR)
+Import PDF
+Génération de la grille Word (.docx)
+Si l'enseignant est hors connexion et clique sur l'une de ces options, l'outil affiche maintenant un message clair l'invitant à utiliser la saisie manuelle ou l'import CSV à la place.
+4. Aucune donnée n'est envoyée à l'extérieur
+Toutes les données (élèves, notes, décisions) restent stockées dans le navigateur de l'enseignant (`localStorage`), sur son propre appareil. Rien n'est transmis à un serveur. Chaque enseignant a sa propre session, indépendante des autres.
+5. Chaque enseignant possède ses propres données
+Comme les données vivent dans le navigateur, chaque enseignant qui ouvre la page a sa propre session, indépendante. Pour transférer une session vers un autre appareil (ou faire une sauvegarde de secours), utiliser le bouton ⬇ Export JSON, puis ⬆ Import JSON sur l'autre appareil.
+6. Modifications apportées avant déploiement
+Par rapport au fichier fourni, 3 ajustements techniques ont été faits (aucun changement du fonctionnement métier — barèmes, critères, décisions) :
+La sélection des axes didactiques et le réglage du nombre de séances sont maintenant sauvegardés automatiquement (ils ne l'étaient pas encore).
+Message clair si une fonctionnalité nécessitant internet est utilisée hors connexion.
+Affichage corrigé sur très petits écrans (~380 px de large) : l'en-tête ne déborde plus.
